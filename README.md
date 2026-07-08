@@ -36,8 +36,12 @@ Then add the MCP server:
 }
 ```
 
-OpenCode installs via Bun at next startup. No `pip install` needed — the Python
-package is bundled inside the npm package.
+OpenCode installs the plugin via Bun at next startup. Install the Python runtime
+dependencies once in the Python environment OpenCode uses:
+
+```bash
+python -m pip install -r requirements.txt
+```
 
 ### Local development
 
@@ -67,7 +71,8 @@ JSONL file — it should be growing as tools are called.
 package.json                  ← npm package manifest (opencode-plugin keyword)
 tsconfig.json                 ← TypeScript compiler config
 src/index.ts                  ← plugin entry point (in-process, no subprocess)
-archolith_mcp_audit/          ← bundled core Python package (no pip install needed)
+requirements.txt              ← Python runtime dependencies
+archolith_mcp_audit/          ← bundled core Python package
 ```
 
 ## Why This Is Cleaner Than the Other Agents
@@ -90,4 +95,5 @@ archolith_mcp_audit/          ← bundled core Python package (no pip install ne
 ## Requirements
 
 - Python 3.11+ on PATH (for MCP server)
+- `tiktoken` and `fastmcp` installed in that Python environment
 - OpenCode
